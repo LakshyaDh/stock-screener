@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Screener</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="prompt">&gt;</span> stock_screener
+      <span class="sub">US + TSX equities</span>
+    </div>
+    <div class="updated" id="updated">loading...</div>
+  </header>
+
+  <div class="banner" id="sample-banner" hidden>
+    Showing <b>sample data</b> (random placeholder numbers). Real data loads once the nightly GitHub Action runs.
+  </div>
+
+  <main>
+    <!-- One-click preset screens -->
+    <section class="presets" id="presets"></section>
+    <p class="preset-desc" id="preset-desc"></p>
+
+    <!-- Manual filters -->
+    <section class="filters">
+      <label>Search
+        <input type="text" id="f-search" placeholder="ticker or name">
+      </label>
+      <label>Country
+        <select id="f-country">
+          <option value="">All</option>
+          <option>US</option>
+          <option>Canada</option>
+        </select>
+      </label>
+      <label>Sector
+        <select id="f-sector"><option value="">All</option></select>
+      </label>
+      <label>Max P/E
+        <input type="number" id="f-pe" placeholder="any" min="0">
+      </label>
+      <label>Min div yield %
+        <input type="number" id="f-yield" placeholder="any" min="0" step="0.5">
+      </label>
+      <label>Min rev growth %
+        <input type="number" id="f-growth" placeholder="any" step="1">
+      </label>
+      <label>Min mkt cap ($B)
+        <input type="number" id="f-cap" placeholder="any" min="0">
+      </label>
+      <button id="f-reset" class="ghost">Reset</button>
+    </section>
+
+    <div class="count" id="count"></div>
+
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-key="ticker">Ticker</th>
+            <th data-key="name" class="hide-sm">Name</th>
+            <th data-key="sector" class="hide-sm">Sector</th>
+            <th data-key="price" class="num">Price</th>
+            <th data-key="marketCap" class="num">Mkt cap</th>
+            <th data-key="pe" class="num">P/E</th>
+            <th data-key="dividendYield" class="num">Yield</th>
+            <th data-key="revenueGrowth" class="num hide-sm">Rev growth</th>
+            <th data-key="profitMargin" class="num hide-sm">Margin</th>
+            <th data-key="change1y" class="num">1Y</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Stock detail panel (filled in by app.js) -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" id="panel"></div>
+  </div>
+
+  <footer>
+    Data: Yahoo Finance via yfinance, updated nightly by GitHub Actions. Not investment advice.
+  </footer>
+
+  <script src="js/dcf.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
